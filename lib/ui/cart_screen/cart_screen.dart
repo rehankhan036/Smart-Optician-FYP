@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:smart_optician/common_function/nav_functions.dart';
 import 'package:smart_optician/common_function/snackbar.dart';
-import 'package:smart_optician/ui/checkout/checkout_screen.dart';
+import 'package:smart_optician/ui/checkout/checkout_screen_platform.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({Key? key}) : super(key: key);

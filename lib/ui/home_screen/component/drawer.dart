@@ -8,7 +8,7 @@ import 'package:smart_optician/ui/authentication_screen/login_screen.dart';
 import 'package:smart_optician/ui/cart_screen/cart_screen.dart';
 import 'package:smart_optician/ui/chat_screen/list_of_chat_users.dart';
 import 'package:smart_optician/ui/my_orders/my_orders.dart';
-import 'package:smart_optician/ui/profile/profile_screen.dart';
+import 'package:smart_optician/ui/profile/profile_screen_platform.dart';
 import 'package:smart_optician/ui/wish_list/wish_list.dart';
 
 class CustomDrawer extends StatefulWidget {

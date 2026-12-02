@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/widgets.dart';
 
-import 'chat_screen.dart';
+import 'chat_screen_platform.dart';
 
 class ListOfChatUsers extends StatefulWidget {
   final color;

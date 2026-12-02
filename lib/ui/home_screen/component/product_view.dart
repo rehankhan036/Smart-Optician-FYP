@@ -1,15 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:smart_optician/common_function/nav_functions.dart';
 import 'package:smart_optician/common_function/snackbar.dart';
 import 'package:smart_optician/ui/cart_screen/cart_screen.dart';
-import 'package:smart_optician/ui/chat_screen/chat_screen.dart';
+import 'package:smart_optician/ui/chat_screen/chat_screen_platform.dart';
 import 'package:smart_optician/ui/home_screen/component/web_view_screen.dart';
 
-import 'in_app_browser.dart';
+import 'browser_launcher.dart';
 
 class ProductViewScreen extends StatefulWidget {
   final String imageUrl;
@@ -83,10 +82,7 @@ class _ProductViewScreenState extends State<ProductViewScreen> {
                           icon: const Icon(Icons.message)),
                       IconButton(
                           onPressed: () async {
-                            InAppBrowser.openWithSystemBrowser(
-                              url: Uri.parse(
-                                  "https://jeeliz.com/demos/jeelizWidgetGitPublicDemo/"),
-                            );
+                            openDemoBrowser(context);
                             // await MyInAppBrowser.openUrlRequest(
                             //     urlRequest:
                             //     URLRequest(url: Uri.parse("https://flutter.dev")),

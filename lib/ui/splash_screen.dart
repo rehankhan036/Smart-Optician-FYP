@@ -1,85 +1,42 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:smart_optician/common_function/nav_functions.dart';
 import 'package:smart_optician/firebase/fire_store/fetch_shop_data.dart';
 
-import '../main.dart';
+import '../platform/startup_services.dart';
 import 'authentication_screen/login_screen.dart';
 import 'home_screen/home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  final bool skipStartupEffects;
+
+  const SplashScreen({Key? key, this.skipStartupEffects = false})
+      : super(key: key);
 
   @override
   _SplashScreeState createState() => _SplashScreeState();
 }
 
 class _SplashScreeState extends State<SplashScreen> {
-  late bool state;
-
   @override
   void initState() {
-    searchData = [];
-    FetchShopData().fetchData();
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      RemoteNotification? notification = message.notification;
-      AndroidNotification? android = message.notification?.android;
-      if (notification != null && android != null) {
-        flutterLocalNotificationsPlugin.show(
-            notification.hashCode,
-            notification.title,
-            notification.body,
-            NotificationDetails(
-              android: AndroidNotificationDetails(
-                channel.id,
-                channel.name,
-                channel.description,
-                color: Colors.blue,
-                playSound: true,
-                icon: '@mipmap/ic_launcher',
-              ),
-            ));
-      }
-    });
-
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      print('A new onMessageOpenedApp event was published!');
-      RemoteNotification? notification = message.notification;
-      AndroidNotification? android = message.notification?.android;
-      if (notification != null && android != null) {
-        showDialog(
-            context: context,
-            builder: (_) {
-              return AlertDialog(
-                title: Text(notification.title.toString()),
-                content: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text(notification.body.toString())],
-                  ),
-                ),
-              );
-            });
-      }
-    });
-    state = true;
     super.initState();
+    if (!widget.skipStartupEffects) {
+      searchData = [];
+      FetchShopData().fetchData();
+      listenForStartupMessages(context);
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        moveToLoginScreen(context);
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (state) {
-      setState(() {
-        moveToLoginScreen(context);
-        state = false;
-      });
-    }
-
     Size size = MediaQuery.of(context).size;
     return SafeArea(
         child: Scaffold(
@@ -90,9 +47,10 @@ class _SplashScreeState extends State<SplashScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Container(
-                child: Image.network(
-                    'https://www.animatedimages.org/data/media/51/animated-glasses-image-0002.gif')),
+            if (!widget.skipStartupEffects)
+              Container(
+                  child: Image.network(
+                      'https://www.animatedimages.org/data/media/51/animated-glasses-image-0002.gif')),
             SizedBox(
               height: size.height * 0.03,
             ),
@@ -128,11 +86,12 @@ class _SplashScreeState extends State<SplashScreen> {
   }
 
   moveToLoginScreen(BuildContext context) {
-    final storage = GetStorage();
-
     try {
       Future.delayed(const Duration(seconds: 4), () {
-        if (FirebaseAuth.instance.currentUser?.uid == null) {
+        if (!mounted) return;
+        if (widget.skipStartupEffects) {
+          screenPushRep(context, const LoginScreen());
+        } else if (FirebaseAuth.instance.currentUser?.uid == null) {
           FetchShopData().fetchData();
           screenPushRep(context, LoginScreen());
         } else {
