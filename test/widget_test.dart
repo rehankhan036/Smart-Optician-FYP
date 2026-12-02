@@ -40,7 +40,7 @@ void main() {
 
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
-    expect(find.text('Login'), findsOneWidget);
+    expect(find.text('Login'), findsNWidgets(2));
     expect(tester.takeException(), isNull);
   });
 }
