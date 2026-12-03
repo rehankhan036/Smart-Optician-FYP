@@ -31,7 +31,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
   try {
-    cameras = await availableCameras();
+    cameras = kIsWeb ? [] : await availableCameras();
   } catch (_) {
     cameras = [];
   }
