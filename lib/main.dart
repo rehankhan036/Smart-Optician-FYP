@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -27,10 +28,19 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 late List<CameraDescription?> cameras;
 
 Future<void> main() async {
-  await GetStorage.init();
-  cameras = await availableCameras();
-
   WidgetsFlutterBinding.ensureInitialized();
+  await GetStorage.init();
+  try {
+    cameras = await availableCameras();
+  } catch (_) {
+    cameras = [];
+  }
+
+  if (kIsWeb) {
+    await Firebase.initializeApp();
+    runApp(const MyApp());
+    return;
+  }
   await Firebase.initializeApp();
 
   WidgetsFlutterBinding.ensureInitialized();
