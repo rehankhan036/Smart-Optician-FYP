@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
-import 'package:smart_optician/model/Stripe_model.dart';
+import 'package:smart_optician/model/stripe_model.dart';
 import 'package:stripe_payment/stripe_payment.dart';
 
 class StripeService {
